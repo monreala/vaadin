@@ -1,0 +1,265 @@
+/* ============================================================
+   Car Rental — custom Vaadin (Lumo-based) theme
+   Modern light admin-dashboard look: soft grey canvas,
+   white cards with subtle shadows, a blue brand accent.
+   ============================================================ */
+
+html {
+    /* Brand + Lumo overrides */
+    --lumo-primary-color: #2563eb;
+    --lumo-primary-color-50pct: rgba(37, 99, 235, 0.5);
+    --lumo-primary-text-color: #1d4ed8;
+    --lumo-border-radius-s: 8px;
+    --lumo-border-radius-m: 10px;
+    --lumo-border-radius-l: 14px;
+    --lumo-font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* App palette */
+    --page-bg: #f4f6fb;
+    --card-bg: #ffffff;
+    --card-border: #e6e9f2;
+    --heading-color: #1f2a44;
+    --muted-color: #6b7280;
+    --card-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+    --card-shadow-hover: 0 6px 16px rgba(16, 24, 40, 0.10);
+    --radius: 16px;
+}
+
+/* ---- App frame: navbar + drawer ---------------------------------------- */
+
+vaadin-app-layout::part(navbar) {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--card-border);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+vaadin-app-layout::part(drawer) {
+    background: var(--card-bg);
+    border-right: 1px solid var(--card-border);
+}
+
+/* Logo / wordmark */
+.app-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--lumo-space-s);
+    margin: 0 var(--lumo-space-m);
+}
+
+.logo-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: var(--lumo-font-size-l);
+    color: var(--heading-color);
+    letter-spacing: -0.01em;
+}
+
+/* Side navigation */
+vaadin-side-nav {
+    padding: var(--lumo-space-xs) var(--lumo-space-s);
+}
+
+vaadin-side-nav-item::part(content) {
+    border-radius: var(--lumo-border-radius-m);
+}
+
+/* ---- Content canvas + page headers ------------------------------------- */
+
+.view-root {
+    background: var(--page-bg);
+    min-height: 100%;
+    padding: var(--lumo-space-l);
+    box-sizing: border-box;
+}
+
+.page-header {
+    margin-bottom: var(--lumo-space-m);
+}
+
+.page-title {
+    color: var(--heading-color);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.page-subtitle {
+    color: var(--muted-color);
+    margin: 2px 0 0;
+    font-size: var(--lumo-font-size-s);
+}
+
+/* ---- KPI cards --------------------------------------------------------- */
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--lumo-space-m);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: var(--lumo-space-m) var(--lumo-space-l);
+    box-shadow: var(--card-shadow);
+    min-width: 200px;
+    flex: 1;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.stat-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-1px);
+}
+
+.stat-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    flex: 0 0 auto;
+}
+
+.stat-icon vaadin-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.stat-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.stat-title {
+    color: var(--muted-color);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    color: var(--heading-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+/* Accent colours for the icon chips */
+.accent-blue   .stat-icon { background: rgba(37, 99, 235, 0.12);  color: #2563eb; }
+.accent-teal   .stat-icon { background: rgba(20, 184, 166, 0.14); color: #0d9488; }
+.accent-violet .stat-icon { background: rgba(139, 92, 246, 0.14); color: #7c3aed; }
+.accent-green  .stat-icon { background: rgba(22, 163, 74, 0.14);  color: #16a34a; }
+.accent-amber  .stat-icon { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+
+/* ---- Bar charts -------------------------------------------------------- */
+
+.bar-chart {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: var(--lumo-space-l);
+    box-shadow: var(--card-shadow);
+    flex: 1;
+    min-width: 320px;
+}
+
+.bar-chart .chart-title {
+    font-weight: 700;
+    color: var(--heading-color);
+    margin-bottom: var(--lumo-space-m);
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 72px;
+    align-items: center;
+    gap: var(--lumo-space-s);
+    margin-bottom: 10px;
+}
+
+.bar-label {
+    font-size: var(--lumo-font-size-s);
+    color: var(--muted-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bar-track {
+    background: #eef1f6;
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+    min-width: 3px;
+}
+
+.bar-value {
+    font-size: var(--lumo-font-size-s);
+    font-weight: 700;
+    color: var(--heading-color);
+    text-align: right;
+}
+
+/* ---- Grids ------------------------------------------------------------- */
+
+vaadin-grid {
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+}
+
+/* ---- Editor form card -------------------------------------------------- */
+
+.editor-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    padding: var(--lumo-space-l);
+    max-width: 380px;
+}
+
+/* ---- Status badges (vehicle grid) ------------------------------------- */
+
+.badge-ok,
+.badge-danger {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-ok {
+    background: rgba(22, 163, 74, 0.12);
+    color: #15803d;
+}
+
+.badge-danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
